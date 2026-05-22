@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Double B Beauty | Premium Cosmetics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #050505;
+      --black-2: #0c0c0c;
+      --white: #ffffff;
+      --muted: #b8b8b8;
+      --soft: rgba(255,255,255,.08);
+      --line: rgba(255,255,255,.14);
+      --glow: rgba(255,255,255,.22);
+      --danger: #ff2f6d;
+      --rose: #ffb6cc;
+      --silver: #e9e9e9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -3;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.14), transparent 28%),
+        radial-gradient(circle at 80% 10%, rgba(255,47,109,.18), transparent 30%),
+        radial-gradient(circle at 60% 80%, rgba(255,255,255,.08), transparent 25%),
+        #050505;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -2;
+      opacity: .22;
+      background-image:
+        linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size: 70px 70px;
+      mask-image: linear-gradient(to bottom, black, transparent 80%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 38px));
+      margin: auto;
+    }
+
+    .loader {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      transition: .8s ease;
+    }
+
+    .loader.hide {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .loader-logo {
+      font-size: clamp(38px, 8vw, 80px);
+      font-weight: 900;
+      letter-spacing: -6px;
+      animation: pulse 1.2s infinite alternate;
+    }
+
+    .loader-logo span {
+      color: var(--danger);
+    }
+
+    @keyframes pulse {
+      from { transform: scale(.94); filter: blur(0px); }
+      to { transform: scale(1.05); filter: drop-shadow(0 0 30px rgba(255,255,255,.45)); }
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 22px 0;
+      background: rgba(5,5,5,.58);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      transition: .35s ease;
+    }
+
+    header.scrolled {
+      padding: 14px 0;
+      background: rgba(5,5,5,.88);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .logo {
+      font-size: 31px;
+      font-weight: 900;
+      letter-spacing: -3px;
+    }
+
+    .logo span {
+      color: var(--danger);
+      text-shadow: 0 0 18px rgba(255,47,109,.6);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 34px;
+      align-items: center;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .nav-links a {
+      position: relative;
+      opacity: .84;
+      transition: .3s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -9px;
+      width: 0;
+      height: 2px;
+      background: var(--white);
+      transition: .3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta, .btn-primary {
+      border: 0;
+      background: var(--white);
+      color: #050505;
+      padding: 14px 25px;
+      border-radius: 999px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: .35s ease;
+      box-shadow: 0 16px 40px rgba(255,255,255,.16);
+    }
+
+    .nav-cta:hover, .btn-primary:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 24px 70px rgba(255,255,255,.28);
+    }
+
+    .menu-btn {
+      display: none;
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--white);
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      font-size: 22px;
+    }
+
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: grid;
+      align-items: center;
+      padding-top: 90px;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.95) 0%, rgba(0,0,0,.72) 38%, rgba(0,0,0,.25) 100%),
+        url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=1800&q=80') center/cover;
+      transform: scale(1.04);
+      animation: heroZoom 9s ease-in-out infinite alternate;
+    }
+
+    @keyframes heroZoom {
+      to { transform: scale(1.1); }
+    }
+
+    .hero-content {
+      max-width: 760px;
+      padding: 90px 0 70px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--rose);
+      font-weight: 900;
+      letter-spacing: 7px;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 45px;
+      height: 1px;
+      background: var(--rose);
+    }
+
+    h1 {
+      font-size: clamp(56px, 10vw, 128px);
+      line-height: .86;
+      letter-spacing: -7px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    h1 span {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--white);
+      text-shadow: none;
+    }
+
+    .hero p {
+      max-width: 560px;
+      color: var(--silver);
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.8;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      padding: 14px 25px;
+      border: 1px solid rgba(255,255,255,.32);
+      border-radius: 999px;
+      font-weight: 900;
+      background: rgba(255,255,255,.05);
+      backdrop-filter: blur(10px);
+      transition: .35s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255,255,255,.13);
+      transform: translateY(-3px);
+    }
+
+    .floating-card {
+      position: absolute;
+      right: 7%;
+      bottom: 12%;
+      width: min(330px, 82vw);
+      padding: 25px;
+      border-radius: 28px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.18);
+      backdrop-filter: blur(22px);
+      box-shadow: 0 30px 80px rgba(0,0,0,.45);
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      50% { transform: translateY(-18px); }
+    }
+
+    .floating-card strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .floating-card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    section {
+      padding: 120px 0;
+      position: relative;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 64px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(42px, 7vw, 84px);
+      letter-spacing: -5px;
+      line-height: .95;
+      margin-bottom: 18px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 17px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature-card, .product-card, .plan-card, .form-card {
+      border: 1px solid var(--line);
+      background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.025));
+      border-radius: 30px;
+      overflow: hidden;
+      transition: .45s cubic-bezier(.2,.8,.2,1);
+      position: relative;
+    }
+
+    .feature-card::before, .product-card::before, .plan-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      background: radial-gradient(circle at var(--x, 50%) var(--y, 50%), rgba(255,255,255,.24), transparent 30%);
+      opacity: 0;
+      transition: .35s ease;
+      pointer-events: none;
+    }
+
+    .feature-card:hover::before, .product-card:hover::before, .plan-card:hover::before {
+      opacity: 1;
+    }
+
+    .feature-card:hover, .product-card:hover, .plan-card:hover {
+      transform: translateY(-12px);
+      border-color: rgba(255,255,255,.35);
+      box-shadow: 0 35px 90px rgba(0,0,0,.42);
+    }
+
+    .feature-card {
+      padding: 38px;
+      min-height: 250px;
+    }
+
+    .number {
+      font-size: 64px;
+      font-weight: 900;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(255,255,255,.24);
+      margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 65px;
+      align-items: center;
+    }
+
+    .image-frame {
+      border-radius: 38px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 40px 110px rgba(0,0,0,.6);
+      position: relative;
+      min-height: 560px;
+      background: url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1200&q=80') center/cover;
+    }
+
+    .image-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,.7), transparent 60%);
+    }
+
+    .split h2 {
+      font-size: clamp(44px, 7vw, 92px);
+      line-height: .95;
+      letter-spacing: -5px;
+      margin-bottom: 25px;
+    }
+
+    .split p {
+      color: var(--muted);
+      line-height: 1.9;
+      font-size: 17px;
+      margin-bottom: 28px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 38px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      background: rgba(255,255,255,.045);
+    }
+
+    .stat b {
+      display: block;
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .product-card {
+      height: 470px;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(.72);
+      transition: .6s ease;
+    }
+
+    .product-card:hover img {
+      transform: scale(1.08);
+      filter: brightness(.9);
+    }
+
+    .product-info {
+      position: absolute;
+      left: 25px;
+      right: 25px;
+      bottom: 25px;
+      z-index: 2;
+    }
+
+    .product-info h3 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .product-info p {
+      color: var(--silver);
+      line-height: 1.6;
+    }
+
+    .plans-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      padding: 36px;
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .plan-card.popular {
+      background: linear-gradient(145deg, rgba(255,255,255,.16), rgba(255,47,109,.08));
+      transform: translateY(-18px);
+    }
+
+    .tag {
+      display: inline-block;
+      width: fit-content;
+      padding: 8px 13px;
+      border-radius: 99px;
+      border: 1px solid rgba(255,255,255,.22);
+      color: var(--rose);
+      font-size: 12px;
+      font-weight: 900;
+      margin-bottom: 22px;
+    }
+
+    .plan-card h3 {
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+
+    .price {
+      font-size: 54px;
+      font-weight: 900;
+      margin-bottom: 26px;
+      letter-spacing: -2px;
+    }
+
+    .price span {
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .plan-card ul {
+      list-style: none;
+      display: grid;
+      gap: 15px;
+      color: var(--silver);
+      margin-bottom: 30px;
+    }
+
+    .plan-card li {
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255,255,255,.09);
+    }
+
+    .plan-card button {
+      margin-top: auto;
+      width: 100%;
+    }
+
+    .contact {
+      padding-bottom: 70px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 35px;
+      align-items: stretch;
+    }
+
+    .contact-info {
+      padding: 45px;
+      border-radius: 34px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.02)),
+        url('https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1000&q=80') center/cover;
+      min-height: 560px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .contact-info::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, #000 10%, rgba(0,0,0,.45));
+    }
+
+    .contact-info > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .contact-info h2 {
+      font-size: clamp(38px, 5vw, 64px);
+      line-height: 1;
+      letter-spacing: -3px;
+      margin-bottom: 18px;
+    }
+
+    .contact-info p {
+      color: var(--silver);
+      line-height: 1.8;
+    }
+
+    .form-card {
+      padding: 42px;
+    }
+
+    .form-card h3 {
+      font-size: 34px;
+      margin-bottom: 8px;
+    }
+
+    .form-card > p {
+      color: var(--muted);
+      margin-bottom: 30px;
+      line-height: 1.7;
+    }
+
+    form {
+      display: grid;
+      gap: 17px;
+    }
+
+    .input-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 17px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.13);
+      outline: none;
+      background: rgba(255,255,255,.055);
+      color: var(--white);
+      font-family: inherit;
+      font-size: 15px;
+      transition: .3s ease;
+    }
+
+    select option {
+      background: #050505;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 145px;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: rgba(255,255,255,.55);
+      box-shadow: 0 0 0 4px rgba(255,255,255,.06);
+    }
+
+    .form-status {
+      display: none;
+      padding: 15px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.1);
+      color: var(--silver);
+      line-height: 1.6;
+    }
+
+    footer {
+      padding: 35px 0;
+      border-top: 1px solid rgba(255,255,255,.1);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(45px);
+      transition: .9s ease;
+    }
+
+    .reveal.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .cursor-glow {
+      position: fixed;
+      width: 380px;
+      height: 380px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,.08), transparent 65%);
+      pointer-events: none;
+      z-index: -1;
+      transform: translate(-50%, -50%);
+    }
+
+    @media (max-width: 920px) {
+      .menu-btn {
+        display: inline-grid;
+        place-items: center;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 76px;
+        right: 18px;
+        left: 18px;
+        padding: 25px;
+        border: 1px solid var(--line);
+        background: rgba(0,0,0,.92);
+        backdrop-filter: blur(20px);
+        border-radius: 25px;
+        flex-direction: column;
+        align-items: stretch;
+        transform: translateY(-15px);
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .nav-links.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+      }
+
+      .nav-cta {
+        display: none;
+      }
+
+      .floating-card {
+        position: relative;
+        right: auto;
+        bottom: auto;
+        margin: -40px auto 40px;
+      }
+
+      .grid-3, .plans-wrap, .split, .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .plan-card.popular {
+        transform: none;
+      }
+
+      .image-frame, .contact-info {
+        min-height: 440px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      h1 {
+        letter-spacing: -4px;
+      }
+
+      section {
+        padding: 85px 0;
+      }
+
+      .input-group, .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .feature-card, .plan-card, .form-card {
+        padding: 28px;
+      }
+
+      .product-card {
+        height: 390px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="loader" id="loader">
+    <div class="loader-logo">B<span>B</span></div>
+  </div>
+
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <header id="header">
+    <div class="container nav">
+      <a href="#home" class="logo">B<span>B</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#products">Collections</a>
+        <a href="#plans">Beauty Plans</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Book Glam</a>
+      <button class="menu-btn" id="menuBtn">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-media"></div>
+      <div class="container hero-content reveal">
+        <div class="eyebrow">Luxury Beauty House</div>
+        <h1>Define <span>Your Glow</span></h1>
+        <p>Double B is a premium cosmetics destination built for bold faces, soft glam, bridal beauty, and products that make every look unforgettable.</p>
+        <div class="hero-actions">
+          <a href="#products" class="btn-primary">Explore Makeup</a>
+          <a href="#contact" class="btn-ghost">Get Consultation</a>
+        </div>
+      </div>
+      <div class="floating-card reveal">
+        <strong>✨ New Signature Glam</strong>
+        <p>Full face makeup, skin prep, lashes, product matching, and luxury finishing touch.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container grid-3">
+        <div class="feature-card reveal">
+          <div class="number">01</div>
+          <h3>Luxury Products</h3>
+          <p>Curated foundations, lip kits, palettes, brushes, and skincare essentials for premium results.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="number">02</div>
+          <h3>Professional Artists</h3>
+          <p>Soft glam, bridal glam, editorial looks, and custom beauty sessions for every occasion.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="number">03</div>
+          <h3>Fast Booking</h3>
+          <p>Simple contact form, quick appointment requests, and smooth client experience from first click.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container split">
+        <div class="image-frame reveal"></div>
+        <div class="reveal">
+          <div class="eyebrow">About Double B</div>
+          <h2>Beauty That Looks Expensive.</h2>
+          <p>We created Double B as a premium beauty identity: black and white, clean visuals, strong contrast, elegant motion, and a high-end shopping feeling for cosmetics and makeup services.</p>
+          <p>This website is designed to sell trust fast: hero image, clear sections, product collections, pricing, contact form, animations, mobile responsiveness, and backend-ready form logic.</p>
+          <div class="stats">
+            <div class="stat"><b>120+</b><span>Premium Products</span></div>
+            <div class="stat"><b>4.9</b><span>Client Rating</span></div>
+            <div class="stat"><b>24h</b><span>Fast Response</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="products">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Our Collections</div>
+          <h2>Pick Your Finish</h2>
+          <p>High-impact product cards built for cosmetics stores, makeup studios, beauty salons, and luxury brands.</p>
+        </div>
+        <div class="grid-3">
+          <article class="product-card reveal">
+            <img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80" alt="Luxury makeup products">
+            <div class="product-info">
+              <h3>Face</h3>
+              <p>Foundation, concealer, powder, contour, blush, and glow kits.</p>
+            </div>
+          </article>
+          <article class="product-card reveal">
+            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=900&q=80" alt="Lipstick cosmetics">
+            <div class="product-info">
+              <h3>Lips</h3>
+              <p>Matte lipstick, gloss, liner, plumper, and signature lip combos.</p>
+            </div>
+          </article>
+          <article class="product-card reveal">
+            <img src="https://images.unsplash.com/photo-1596704017254-9b121068fb31?auto=format&fit=crop&w=900&q=80" alt="Eye makeup palette">
+            <div class="product-info">
+              <h3>Eyes</h3>
+              <p>Palettes, lashes, mascara, brow kits, glitter, and smoky looks.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Beauty Plans</div>
+          <h2>Choose Your Glam</h2>
+          <p>Use these cards for services, packages, booking offers, or product bundles.</p>
+        </div>
+        <div class="plans-wrap">
+          <div class="plan-card reveal">
+            <span class="tag">Daily Glow</span>
+            <h3>Soft Glam</h3>
+            <div class="price">$49 <span>/ session</span></div>
+            <ul>
+              <li>Skin prep</li>
+              <li>Natural base</li>
+              <li>Soft eye look</li>
+              <li>Classic lashes</li>
+            </ul>
+            <button class="btn-primary">Book Now</button>
+          </div>
+
+          <div class="plan-card popular reveal">
+            <span class="tag">Most Wanted</span>
+            <h3>Signature Glam</h3>
+            <div class="price">$89 <span>/ session</span></div>
+            <ul>
+              <li>Full face makeup</li>
+              <li>Luxury lashes</li>
+              <li>Contour and highlight</li>
+              <li>Product matching</li>
+              <li>Photo-ready finish</li>
+            </ul>
+            <button class="btn-primary">Reserve Look</button>
+          </div>
+
+          <div class="plan-card reveal">
+            <span class="tag">Premium</span>
+            <h3>Bridal Beauty</h3>
+            <div class="price">$199 <span>/ package</span></div>
+            <ul>
+              <li>Bridal consultation</li>
+              <li>Trial look</li>
+              <li>Long-wear luxury glam</li>
+              <li>Touch-up kit</li>
+            </ul>
+            <button class="btn-primary">Plan Wedding</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <div class="eyebrow">Contact Us</div>
+          <h2>Let’s Build Your Beauty Brand.</h2>
+          <p>Send your details and we’ll prepare the best cosmetics experience, service package, or website setup for your brand.</p>
+        </div>
+
+        <div class="form-card reveal">
+          <h3>Book a Consultation</h3>
+          <p>This form includes simple frontend validation and backend-ready JavaScript. Connect it later to Node.js, Firebase, PHP, or Formspree.</p>
+          <form id="contactForm">
+            <div class="input-group">
+              <input type="text" name="name" placeholder="Full name" required>
+              <input type="email" name="email" placeholder="Email address" required>
+            </div>
+            <div class="input-group">
+              <input type="tel" name="phone" placeholder="Phone / WhatsApp" required>
+              <select name="service" required>
+                <option value="">Select service</option>
+                <option>Soft Glam</option>
+                <option>Signature Glam</option>
+                <option>Bridal Beauty</option>
+                <option>Product Order</option>
+                <option>Website Project</option>
+              </select>
+            </div>
+            <textarea name="message" placeholder="Tell us what you need..." required></textarea>
+            <button type="submit" class="btn-primary">Send Request</button>
+            <div class="form-status" id="formStatus"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Double B Beauty. Crafed by Muhammed khalaf.
+    </div>
+  </footer>
+
+  <script>
+    const loader = document.getElementById('loader');
+    const header = document.getElementById('header');
+    const menuBtn = document.getElementById('menuBtn');
+    const navLinks = document.getElementById('navLinks');
+    const cursorGlow = document.getElementById('cursorGlow');
+    const form = document.getElementById('contactForm');
+    const formStatus = document.getElementById('formStatus');
+
+    window.addEventListener('load', () => {
+      setTimeout(() => loader.classList.add('hide'), 650);
+    });
+
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    menuBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+      menuBtn.textContent = navLinks.classList.contains('open') ? '×' : '☰';
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.textContent = '☰';
+      });
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      cursorGlow.style.left = e.clientX + 'px';
+      cursorGlow.style.top = e.clientY + 'px';
+    });
+
+    document.querySelectorAll('.feature-card, .product-card, .plan-card').forEach(card => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = ((e.clientX - rect.left) / rect.width) * 100;
+        const y = ((e.clientY - rect.top) / rect.height) * 100;
+        card.style.setProperty('--x', x + '%');
+        card.style.setProperty('--y', y + '%');
+      });
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+
+      formStatus.style.display = 'block';
+      formStatus.textContent = 'Sending your request...';
+
+      try {
+        // Backend-ready example:
+        // Replace /api/contact with your backend route when deployed.
+        // await fetch('/api/contact', {
+        //   method: 'POST',
+        //   headers: { 'Content-Type': 'application/json' },
+        //   body: JSON.stringify(data)
+        // });
+
+        await new Promise(resolve => setTimeout(resolve, 900));
+        console.log('Contact form data:', data);
+        formStatus.textContent = 'Request received successfully. We will contact you soon.';
+        form.reset();
+      } catch (error) {
+        formStatus.textContent = 'Something went wrong. Please try again.';
+      }
+    });
+  </script>
+</body>
+</html>
